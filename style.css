@@ -360,7 +360,42 @@ object-fit: cover;
 .foto:hover figcaption{
     transform: translate(0);
 }
+.depoimento{
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    border-radius: 20px;
+}
+.imagem{
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    
+}
+.align{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    grid-template-areas: 
+    "destaque destaque f2"
+    "destaque destaque f3"
+    "f4        f5          f6";
+}
 
+.foto:nth-child(1) {grid-area: destaque;}
+.foto:nth-child(2) {grid-area: f2;}
+.foto:nth-child(3) {grid-area: f3;}
+.foto:nth-child(4) {grid-area: f4;}
+.foto:nth-child(5) {grid-area: f5;}
+.foto:nth-child(6) {grid-area: f6;}
+
+.membro img{
+    width: 200px;
+}
 /* --- RESPONSIVIDADE (Para telas menores) --- */
 @media (max-width: 992px) {
     header {
