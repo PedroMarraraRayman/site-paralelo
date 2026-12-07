@@ -1,4 +1,7 @@
 /* --- RESET BÁSICO --- */
+@import url('https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&display=swap');
 * {
     margin: 0;
     padding: 0;
@@ -19,6 +22,7 @@ html, body {
     --cor-vermelha: #c83232;
     --cor-branca: #ececec;
     --cor-destaque: #f39c12;
+    --raio: 10px;
 }
 
 /* --- FUNDO GERAL --- */
@@ -28,7 +32,7 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-position: center;
-    font-family: 'Montserrat', sans-serif; 
+    font-family: 'Bitcount Single', sans-serif; 
     color: var(--cor-branca);
 }
 
@@ -56,7 +60,7 @@ header {
 }
 
 header h1 {
-    font-family: 'Cinzel', serif; /* Fonte Épica para o título */
+    font-family: 'Agrave Pro', serif; /* Fonte Épica para o título */
     font-size: 3.5rem;
     color: var(--cor-destaque);
     margin-bottom: 15px;
@@ -230,7 +234,7 @@ header h1 {
 }
 
 .tabela-tierlist th {
-    font-family: 'Cinzel', serif;
+    font-family: 'Jacquarda Bastarda', serif;
     font-size: 1.2rem;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
 }
@@ -286,7 +290,7 @@ header h1 {
     width: 100%;
     height: 170px;
     margin-bottom: 12px;
-object-fit: cover;
+    object-fit: cover;
 }
 
 .produto h3, .produto p{
@@ -385,6 +389,15 @@ object-fit: cover;
     "destaque destaque f3"
     "f4        f5          f6";
 }
+.btn-claro {
+  transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn-claro:hover {
+  background-color: rgba(255, 255, 255, 0.699);
+  translate: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+}
 
 .foto:nth-child(1) {grid-area: destaque;}
 .foto:nth-child(2) {grid-area: f2;}
@@ -395,6 +408,32 @@ object-fit: cover;
 
 .membro img{
     width: 200px;
+}
+
+.vitrine {
+    text-align: center;
+}
+
+.vitrine img {
+    width: 100%;
+    max-width: 480px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: var(--raio);
+    display: block;
+    margin: 0 auto 14px;
+}
+.botaoRayman{
+    border-radius: 6px;
+    font-family: 'Bitcount Single', sans-serif;
+    font-size: 30px;
+    background-color: var(--cor-vermelha);
+    min-width: 140px;
+    min-height: 40px;
+}
+.btn-rayman.ativo {
+    background-color: var(--cor-branca);
+    box-shadow: 0 0 0 3px var(black);
 }
 /* --- RESPONSIVIDADE (Para telas menores) --- */
 @media (max-width: 992px) {
