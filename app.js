@@ -47,3 +47,48 @@ botoesBebida.forEach(function(botaoClicado) {
     }
 )
 })
+
+const formTarefa = document.getElementById("form-tarefa")
+const campoTarefa = document.getElementById("item-tarefa")
+const listaTarefa = document.getElementById("lista-tarefa")
+const totalTarefa = document.getElementById("total-tarefa")
+
+function atualizarTotal(){
+    const quantidade = listaTarefa.children.length
+
+    if (quantidade === 0) {
+        totalTarefa.textContent = "Sem nenhuma tarefa"
+    } else {
+        totalTarefa.textContent = "Tarefas adicionadas: " + quantidade
+    }
+}
+
+formPedido.addEventListener("submit", function (event){
+    event.preventDefault()
+
+    const textoDigitado = campoItem.value
+    if (textoDigitado === ""){
+        campoItem.focus()
+        return
+    }
+
+    const item = document.createElement("li")
+    item.textContent = textoDigitado
+
+    const botaoRemover = document.createElement("button")
+    botaoRemover.type = "button"
+    botaoRemover.className = "btn-remover"
+    botaoRemover.innerHTML = '<i class="bi bi-x-lg"></i>'
+    item.appendChild(botaoRemover)
+
+    botaoRemover.addEventListener("click", function (){
+        item.remove()
+        atualizarTotal()
+    })
+
+    listaTarefa.appendChild(item)   
+
+    campoItem.value = ""
+    campoItem.focus()
+    atualizarTotal();
+})
